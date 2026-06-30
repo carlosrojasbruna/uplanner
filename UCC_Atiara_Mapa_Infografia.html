@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto Atiara · Mapa del trabajo</title>
+<style>
+  :root{
+    --ink:#0E2841; --teal:#0FA9A0; --teald:#12667A; --pale:#E9F7F5;
+    --yel:#F4D24E; --grey:#5A6B74; --line:#BFE3DE; --amber:#E0913A; --bg:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#F2F7F7;padding:32px 16px;}
+  .poster{position:relative;max-width:1180px;margin:0 auto;background:var(--bg);
+    border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(14,40,65,.12);padding:40px 48px 44px;}
+  .poster::before{content:"";position:absolute;top:-120px;right:-120px;width:360px;height:360px;
+    background:radial-gradient(circle at 30% 70%,#3CE0C8 0%,#0FA9A0 45%,rgba(15,169,160,0) 72%);opacity:.85;border-radius:50%;}
+  .poster::after{content:"";position:absolute;bottom:-140px;left:-120px;width:340px;height:340px;
+    background:radial-gradient(circle at 60% 30%,#BDEFE8 0%,rgba(189,239,232,0) 70%);border-radius:50%;}
+  .poster>*{position:relative;z-index:1}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:6px}
+  .kicker{font-size:13px;font-weight:bold;letter-spacing:2px;color:var(--teald)}
+  h1{font-size:30px;line-height:1.12;margin-top:6px;max-width:790px}
+  .lede{font-size:15px;color:var(--grey);max-width:810px;margin-top:10px;line-height:1.45}
+  header img{height:34px;margin-top:4px}
+  .stage{margin-top:26px}
+  .stage-tag{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:bold;
+    letter-spacing:1px;color:var(--teald);text-transform:uppercase;margin-bottom:14px}
+  .stage-tag .num{display:inline-flex;width:26px;height:26px;border-radius:50%;
+    background:var(--teal);color:#fff;align-items:center;justify-content:center;font-size:14px;flex:none}
+  .sub{font-size:13px;font-weight:bold;color:var(--ink);margin:2px 0 10px}
+  .howrow{display:flex;gap:14px;margin-bottom:20px}
+  .howcard{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+  .howcard .hn{position:absolute;top:-11px;left:14px;width:24px;height:24px;border-radius:50%;
+    background:var(--teald);color:#fff;font-size:13px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+  .howcard b{display:block;font-size:13.5px;margin:8px 0 5px;color:var(--ink)}
+  .howcard p{font-size:12px;color:var(--grey);line-height:1.38}
+  .confront{display:flex;align-items:stretch;gap:0}
+  .side{flex:1;background:var(--pale);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .side h3{font-size:15px;letter-spacing:.3px}
+  .side .meta{font-size:11.5px;font-style:italic;color:var(--grey);margin:3px 0 12px}
+  .side .row{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;margin-bottom:11px}
+  .side .row b{color:var(--ink)} .side .row span{color:var(--grey)}
+  .bdot{width:13px;height:13px;border-radius:50%;flex:none;margin-top:3px}
+  .levels{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 2px 23px}
+  .levels span{font-size:10.5px;font-weight:bold;color:var(--teald);background:#fff;border:1px solid var(--line);
+    border-radius:20px;padding:3px 9px}
+  .disc{font-size:11px;font-style:italic;color:var(--grey);margin-top:6px;padding-top:9px;border-top:1px dashed var(--line)}
+  .vs{flex:0 0 130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+  .vs .lbl{font-size:11.5px;font-weight:bold;font-style:italic;color:var(--teald);line-height:1.2}
+  .vs .barr{font-size:26px;color:var(--teald);line-height:1}
+  .downwrap{display:flex;justify-content:center;margin:8px 0 0}
+  .downwrap .d{color:var(--teal);font-size:30px;line-height:1}
+  .qbanner{background:var(--teal);color:#fff;border-radius:16px;padding:24px 28px;margin-top:6px;
+    box-shadow:0 10px 26px rgba(15,169,160,.25)}
+  .qbanner .tag{font-size:12px;font-weight:bold;letter-spacing:1.5px;color:var(--yel);text-transform:uppercase}
+  .qbanner .q{font-size:25px;font-weight:bold;line-height:1.15;margin:10px 0 12px;max-width:980px}
+  .qbanner .fb{font-size:14px;font-style:italic;color:#EAFBF9;line-height:1.4}
+  .connector{display:flex;flex-direction:column;align-items:center;margin:20px 0 4px}
+  .connector .down{color:var(--teal);font-size:28px;line-height:1}
+  .connector .clbl{font-size:12.5px;color:var(--teald);font-weight:bold;background:var(--pale);
+    border:1px solid var(--line);border-radius:20px;padding:6px 16px;margin-top:2px}
+  .cascade{display:flex;align-items:center;gap:0;margin-top:4px}
+  .cnode{flex:1;border-radius:14px;padding:18px;min-height:150px;background:var(--pale);border:1px solid var(--line)}
+  .cnode h3{font-size:19px;margin-bottom:8px} .cnode p{font-size:13.5px;color:var(--grey);line-height:1.42}
+  .cnode.key{background:var(--teal);border:3px solid var(--yel);color:#fff;box-shadow:0 8px 22px rgba(15,169,160,.28)}
+  .cnode.key .tag{font-size:11px;font-weight:bold;letter-spacing:1.5px;color:var(--yel);text-transform:uppercase}
+  .cnode.key h3{font-size:24px;margin-top:4px} .cnode.key p{color:#EAFBF9}
+  .arrow{flex:none;width:46px;display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:26px;font-weight:bold}
+  .note{font-size:13px;font-style:italic;color:var(--teald);margin-top:14px}
+  .botrow{display:flex;gap:20px;margin-top:22px;align-items:stretch}
+  .atiara{flex:0 0 46%;background:var(--teald);color:#fff;border-radius:14px;padding:20px 22px}
+  .atiara h4{font-size:16px;color:var(--yel);margin-bottom:8px} .atiara p{font-size:13.5px;line-height:1.45}
+  .deliv{flex:1;padding-top:2px} .deliv h4{font-size:16px;margin-bottom:10px}
+  .deliv .d{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin-bottom:9px;line-height:1.4}
+  .deliv .td{width:13px;height:13px;border-radius:50%;background:var(--teal);flex:none;margin-top:3px}
+  footer{margin-top:24px;font-size:11px;color:#9AAAB0;border-top:1px solid #E5EEEE;padding-top:12px}
+  @media(max-width:860px){.howrow,.confront,.cascade,.botrow{flex-direction:column}.vs{flex:auto;padding:10px 0}.arrow{width:auto;height:30px;transform:rotate(90deg)}.atiara{flex:auto}}
+</style>
+</head>
+<body>
+<div class="poster">
+  <header>
+    <div>
+      <div class="kicker">PROYECTO ATIARA · DIAGNÓSTICO DE CURSOS</div>
+      <h1>Ingeniería inversa: la pregunta que guía el trabajo</h1>
+      <p class="lede">Confrontamos dos mapeos —lo que los cursos ya son y lo que deberían cumplir— para construir el programa de curso. Este es el mapa de lo que estamos haciendo y a dónde nos lleva.</p>
+    </div>
+    <img src="data:image/png;base64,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" alt="uPlanner">
+  </header>
+
+  <section class="stage">
+    <div class="stage-tag"><span class="num">1</span> Lo que hacemos · ingeniería inversa</div>
+
+    <div class="sub">Cómo hicimos el mapeo</div>
+    <div class="howrow">
+      <div class="howcard"><span class="hn">1</span><b>Descargamos los cursos completos</b><p>Nos conectamos a la plataforma y bajamos los 12 cursos con todo su contenido: páginas, actividades, foros, tareas y rúbricas.</p></div>
+      <div class="howcard"><span class="hn">2</span><b>Armamos un catálogo navegable</b><p>Ordenamos 445 recursos en 99 módulos y extrajimos su texto, para revisarlos uno por uno y de forma comparable.</p></div>
+      <div class="howcard"><span class="hn">3</span><b>Revisamos contra estándares</b><p>Contrastamos cada curso con la rúbrica de alistamiento institucional y con dos criterios pedagógicos, anotando lo bueno y lo que falta.</p></div>
+    </div>
+
+    <div class="confront">
+      <div class="side">
+        <h3>EL ESTADO REAL DE LOS CURSOS</h3>
+        <div class="meta">resultado del mapeo · 12 cursos · 445 recursos · 99 módulos</div>
+        <div class="row"><div class="bdot" style="background:var(--teal)"></div><div><b>Lo bueno:</b> <span>estructura por momentos clara; rúbricas, foros y cuestionarios que ya funcionan como modelo dentro de la universidad.</span></div></div>
+        <div class="row"><div class="bdot" style="background:var(--amber)"></div><div><b>Por cumplir:</b> <span>accesibilidad de los materiales (subtítulos, textos alternativos) y coherencia completa entre lo que se enseña, se practica y se evalúa.</span></div></div>
+      </div>
+      <div class="vs">
+        <div class="lbl">se confrontan<br>y se ajustan</div>
+        <div class="barr">&#8644;</div>
+      </div>
+      <div class="side">
+        <h3>LO QUE LOS CURSOS DEBEN CUMPLIR</h3>
+        <div class="meta">estándares institucionales y pedagógicos</div>
+        <div class="row"><div class="bdot" style="background:var(--yel)"></div><div><b>Rúbrica de alistamiento UCC 2026:</b> <span>revisa la presentación del curso (programa, cronograma, bienvenida), los recursos (RED, citación APA 7, subtítulos) y la evaluación (rúbrica unificada y niveles de la taxonomía SOLO).</span></div></div>
+        <div class="levels"><span>Óptimo</span><span>Satisfactorio</span><span>En mejora</span><span>Inicial</span></div>
+        <div class="row"><div class="bdot" style="background:var(--yel)"></div><div><b>Accesible para todos:</b> <span>que el material sirva a cualquier estudiante (DUA).</span></div></div>
+        <div class="row"><div class="bdot" style="background:var(--yel)"></div><div><b>Coherente de principio a fin:</b> <span>que enseñanza, práctica y evaluación apunten a lo mismo.</span></div></div>
+        <div class="disc">La rúbrica de alistamiento aplica a los cursos virtuales; los presenciales se valoran aparte.</div>
+      </div>
+    </div>
+
+    <div class="downwrap"><div class="d">&#8595;</div></div>
+
+    <div class="qbanner">
+      <div class="tag">La pregunta de ingeniería inversa</div>
+      <div class="q">¿Cómo construimos el programa de curso para conservar lo bueno de los cursos y cerrar lo que falta por cumplir?</div>
+      <div class="fb">Y cuando el mapeo revela algo valioso, ajustamos también los criterios para incorporarlo.</div>
+    </div>
+  </section>
+
+  <div class="connector">
+    <div class="down">&#8595;</div>
+    <div class="clbl">el programa de curso es la respuesta, y el punto de partida de la implementación</div>
+  </div>
+
+  <section class="stage">
+    <div class="stage-tag"><span class="num">2</span> A qué nos lleva · del programa al aula</div>
+    <div class="cascade">
+      <div class="cnode"><h3>Programa académico</h3><p>Las competencias y los resultados de aprendizaje ya aprobados.</p></div>
+      <div class="arrow">&#10142;</div>
+      <div class="cnode key"><div class="tag">Pieza clave</div><h3>Programa de curso</h3><p>Conserva lo bueno y cierra lo que falta: conecta lo que se enseña, se practica y se evalúa.</p></div>
+      <div class="arrow">&#10142;</div>
+      <div class="cnode"><h3>Aula virtual</h3><p>Contenido, práctica, foros y evaluación, coherentes entre sí.</p></div>
+    </div>
+    <p class="note">Esta pieza es la que convierte un conjunto de archivos en una ruta de aprendizaje ordenada.</p>
+
+    <div class="botrow">
+      <div class="atiara">
+        <h4>Por qué importa para Atiara</h4>
+        <p>Un programa de curso bien ordenado le da a Atiara la información confiable que necesita para sugerir rutas y apoyos a la medida de cada estudiante.</p>
+      </div>
+      <div class="deliv">
+        <h4>En qué se traduce este trabajo</h4>
+        <div class="d"><div class="td"></div><div>Un diagnóstico de los 12 cursos con hallazgos concretos.</div></div>
+        <div class="d"><div class="td"></div><div>Modelos a replicar ya identificados dentro de la propia universidad.</div></div>
+        <div class="d"><div class="td"></div><div>Una base ordenada para que Atiara trabaje sobre datos confiables.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Proyecto Atiara · Universidad Cooperativa de Colombia &mdash; uPlanner · Diagnóstico de alineamiento y accesibilidad sobre el catálogo de cursos en plataforma.</footer>
+</div>
+</body>
+</html>
